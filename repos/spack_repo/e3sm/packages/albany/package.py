@@ -21,6 +21,9 @@ class Albany(CMakePackage):
 
     maintainers("ikalash", "xylar", "andrewdnolan")
 
+    # Leaves the index out of Phalanx evaluator timer names in the MPAS
+    # interface (sandialabs/Albany#1237); needs trilinos-for-albany@2026-11-03
+    version("2026-11-03", commit="059bcb6450390cdcbebb16f37d7a0bf81724fdbc")
     version("compass-2026-03-21", tag="compass-2026-03-21")
     version("compass-2024-03-13", tag="compass-2024-03-13")
     version("compass-2023-08-03", tag="compass-2023-08-03")
@@ -109,6 +112,7 @@ class Albany(CMakePackage):
     depends_on("trilinos-for-albany@compass-2023-08-03", when="@compass-2023-08-03")
     depends_on("trilinos-for-albany@compass-2024-03-13", when="@compass-2024-03-13")
     depends_on("trilinos-for-albany@compass-2026-02-06", when="@compass-2026-03-21")
+    depends_on("trilinos-for-albany@2026-11-03", when="@2026-11-03")
 
     extends("python@:3.9", when="+py")
 

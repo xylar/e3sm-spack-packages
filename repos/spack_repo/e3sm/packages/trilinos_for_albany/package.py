@@ -37,6 +37,9 @@ class TrilinosForAlbany(CMakePackage):
 
     # ###################### Versions ##########################
 
+    # Trilinos develop with the option to leave the index out of Phalanx
+    # evaluator timer names (trilinos/Trilinos#15877)
+    version("2026-11-03", commit="0ca45f5379914ee0b7837df21a983fc7a437931f")
     version(
         "compass-2026-02-06",
         sha256="8e1ee2b26afc8b46baa20875527410d291944c11e6325e59bf5a2b746ad04ce1",
